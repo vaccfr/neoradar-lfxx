@@ -54,3 +54,9 @@ Radar systems (both cdg and neoirma)
 - Emergency squawks no longer blink: a steady red plate from the start (other alerts still blink
   until acknowledged), worded EMERG (7700), RCF (7600), HIJACK (7500). The code itself goes from
   the text with the next NeoRadar client.
+
+2612.6
+- LFPG AVISO readable again: vSMR 2.0.7 ships one layout per colour palette and the package drew
+  them all on top of each other, doubling every label. Only one is drawn now, in the colours LFPG
+  had before 2.0.7 (grey background); 2.0.7's new pale "real" palette left its labels unreadable.
+  The new LVP holding points, red zones and aircraft restrictions stay.

@@ -288,7 +288,11 @@ the systems exists, since the client silently ignores a broken one.
   taxiways, TORA…) and each vSMR group. A group named for a direction (LFPG's East / West Arrows)
   draws only while a runway end facing that way is active, for arrivals or departures. Colours
   are the palette the airport's ASR picks (`PLUGIN:vSMR:AvisoColorPalette`), else the file's
-  default. Label zoom levels (and CoFrance maps' `zoomin` / `zoomout`) are on CoFrance's 0-10
+  default. A file in `geometry_mode` `palette_specific` (LFPG since vSMR 2.0.7) holds one layout
+  per palette; only the one for the palette in use is drawn (`geometry_palettes` on each feature).
+  `AVISO_LOOK` in `scripts/build.py` draws an airport with another palette's layout and its own
+  background: LFPG uses its dark layout in real colours on `#6F6F6F`, the look before vSMR 2.0.7,
+  because 2.0.7's real palette puts light grey labels on pale mint surfaces. Label zoom levels (and CoFrance maps' `zoomin` / `zoomout`) are on CoFrance's 0-10
   zoom scale, each level doubling the scale, 10 about an AVISO's opening view; they become
   `minPixelsPerNm` / `maxPixelsPerNm` through `zoom_px_per_nm` in `scripts/cofrance.py`
   (`ZOOM_10_PX_PER_NM` = 320: level 9 is 160 px/nm, 8 is 80). Gate labels (level 9) therefore show
@@ -335,6 +339,8 @@ upstream.
 | `AVISO files not named by an ICAO code, not converted` | A variant such as `LFPO_Work.geojson`: vSMR loads `<ICAO>.geojson`, so no ASR selects it | Nothing; it would have overwritten the airport's own AVISO |
 | `AVISO displays with no vSMR AVISO file` | No `vSMR_Data/AVISO/<ICAO>.geojson` for that airport; its AVISO comes from the sector file | Ask for the AVISO file in Sector-Files |
 | `AVISO ASRs listing map items of their own` | An AVISO ASR names map content; the build replaces it with the airport's AVISO | Fix the ASR in Sector-Files |
+| `AVISO … drawn with the <palette> layout in <palette> colours` | `AVISO_LOOK` in `scripts/build.py` overrides the airport's palette (LFPG: 2.0.7's real palette is unreadable) | Report the palette in Sector-Files; remove the airport from `AVISO_LOOK` once fixed |
+| `AVISO_LOOK … asks for the … layout, which the file no longer has` | The AVISO file changed format; the override no longer applies | Remove the airport from `AVISO_LOOK` |
 | `AVISO … faces <direction> but no runway end does` | A vSMR group named for a direction matches no runway; it then draws whenever listed | Fix the group or the runways in the AVISO file |
 | `AVISO displays drawing runways only` | The sector file has no ground layout for that airport | Nothing, or ask for a ground layout in GNG |
 | `profiles use systems that shared/package/systems does not have` (fails the build) | `SYSTEM_FOR_TAG_FORMAT` names a system with no folder | Add the system or fix the mapping in `scripts/build.py` |

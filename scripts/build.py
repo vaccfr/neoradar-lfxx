@@ -76,6 +76,12 @@ SYSTEM_FOR_TAG_FORMAT = {"Paris-CDG": "cdg", "Paris-Orly": "orly"}
 SYSTEM_FOR_AVISO = {"LFPG": "cdg", "LFPB": "cdg", "LFPO": "orly"}
 # AVISOs turned so the airport sits square on the screen (map.orientation, degrees).
 AVISO_ORIENTATION = {"LFPG": 356, "LFMN": 135}
+# AVISOs drawn with another palette's layout and background than the palette their ASR picks
+# (scripts/aviso.py, AVISO_LOOK). vSMR 2.0.7 redrew LFPG's "real" palette on pale mint surfaces
+# its light grey labels cannot be read on; its dark layout in real colours is the look before.
+# Drop an airport once Sector-Files fixes its palette; the build warns while one is set.
+AVISO_LOOK = {"LFPG": {"layout": "dark", "background": "#6F6F6F",
+                       "why": "vSMR 2.0.7's real palette puts light grey labels on pale mint surfaces"}}
 DEFAULT_SYSTEM = "neoirma"
 FRENCH_TRANSITION_ALTITUDE = 5000
 # Displays refresh like a radar: aircraft and trails move once per sweep, the trail dots being the
@@ -340,7 +346,7 @@ def assemble(pkg: dict, config: dict, source: Path, build: Path) -> None:
         palette = meta["plugin"].get(("vSMR", "AvisoColorPalette"), "").strip()
         if meta.get("DisplayTypeName", "").lower().startswith("smr") and palette:
             palettes[aviso_airport(asr, meta)] = palette
-    aviso_layers, aviso_profiles, aviso_report = aviso.convert(vsmr_data / "AVISO", package / "datasets" / "maps", aviso_release, palettes)
+    aviso_layers, aviso_profiles, aviso_report = aviso.convert(vsmr_data / "AVISO", package / "datasets" / "maps", aviso_release, palettes, AVISO_LOOK)
     log(f"  AVISO: {aviso_report.layers} airports, {aviso_report.items} items, {aviso_report.drawings} drawings")
     for w in aviso_report.warnings:
         warn(f"{pid}: {w}")

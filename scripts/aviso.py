@@ -98,6 +98,14 @@ def group_direction(group: dict) -> str | None:
     return found[0] if len(set(found)) == 1 else None
 
 
+def in_palette(feature: dict, palette: str) -> bool:
+    """A file in geometry_mode "palette_specific" (LFPG since vSMR 2.0.7) holds one geometry set per
+    palette: each feature names the palettes it is drawn in (geometry_palettes). Drawing them all
+    stacks the dark and real layouts and doubles every label."""
+    palettes = (feature.get("properties") or {}).get("geometry_palettes")
+    return not isinstance(palettes, list) or palette in palettes
+
+
 def is_closure(feature: dict) -> bool:
     """A temporary closure (works area or its boundary), which the vSMR fork keeps in <ICAO>_Work.geojson."""
     category = str((feature.get("properties") or {}).get("category") or "")
@@ -105,9 +113,11 @@ def is_closure(feature: dict) -> bool:
 
 
 def convert_airport(path: Path, report: Report, palettes: dict[str, str],
-                    extra: tuple[list[dict], dict] | None = None) -> tuple[str, list[dict], list[dict], list[str]]:
+                    extra: tuple[list[dict], dict] | None = None,
+                    looks: dict[str, dict] | None = None) -> tuple[str, list[dict], list[dict], list[str]]:
     """Returns (ICAO, items, drawings, uuids the AVISO profile lists). `extra` adds features (and
-    their styles) from the airport's variant files: its temporary closures."""
+    their styles) from the airport's variant files: its temporary closures. `looks` (build.py's
+    AVISO_LOOK) draws an airport with another palette's layout and its own background colour."""
     data = json.loads(path.read_text(encoding="utf-8-sig"))
     meta = data.get("metadata") or {}
     # vSMR loads <ICAO>.geojson for PLUGIN:vSMR:Airport:<ICAO>, so the file name is the airport.
@@ -127,6 +137,23 @@ def convert_airport(path: Path, report: Report, palettes: dict[str, str],
             styles.setdefault(k, v)
     runways = meta.get("runways") or []
 
+    look = (looks or {}).get(icao) or {}
+    layout = palette
+    if look:
+        if meta.get("geometry_mode") == "palette_specific" and look.get("layout") in (meta.get("color_palettes") or []):
+            layout = look["layout"]
+            report.warnings.append(
+                f"AVISO {icao}: drawn with the {layout} layout in {palette} colours on {look.get('background')} "
+                f"rather than its {palette} palette ({look.get('why')}); remove {icao} from AVISO_LOOK in "
+                f"scripts/build.py once Sector-Files LFXX/Plugins/vSMR/vSMR_Data/AVISO/{icao}.geojson fixes it")
+        else:
+            look = {}
+            report.warnings.append(
+                f"AVISO {icao}: AVISO_LOOK in scripts/build.py asks for the {(looks or {})[icao].get('layout')!r} layout, "
+                f"which the file no longer has (geometry_mode {meta.get('geometry_mode')!r}, palettes "
+                f"{meta.get('color_palettes')}); drawn in its {palette} palette, remove {icao} from AVISO_LOOK")
+    features = [f for f in (data.get("features") or []) + extra_features if in_palette(f, layout)]
+
     items: list[dict] = []
     drawings: list[dict] = []
     listed: list[str] = []
@@ -143,7 +170,7 @@ def convert_airport(path: Path, report: Report, palettes: dict[str, str],
         return uuid
 
     # Background: the palette's colour well past the airport, so the AVISO reads as in vSMR.
-    bg = color(((meta.get("background_colors") or {}).get(palette)))
+    bg = color(look.get("background")) or color(((meta.get("background_colors") or {}).get(palette)))
     bbox = data.get("bbox") or meta.get("bbox")
     if bg and isinstance(bbox, list) and len(bbox) == 4:
         m = BACKGROUND_MARGIN_DEG
@@ -159,7 +186,7 @@ def convert_airport(path: Path, report: Report, palettes: dict[str, str],
     # were such labels until its file moved them into groups vSMR starts hidden; a label-only group
     # is listed the same way, so the AVISO still opens with its names.
     kinds_by_group: dict[str, set] = {}
-    for feature in data.get("features") or []:
+    for feature in features:
         props = feature.get("properties") or {}
         first = next((g for g in props.get("vsmr_group_ids") or [] if g in groups), None)
         if first is not None and feature.get("geometry"):
@@ -187,7 +214,7 @@ def convert_airport(path: Path, report: Report, palettes: dict[str, str],
             f"to silence this, or change the label-only rule in scripts/aviso.py to hide them)")
 
     layout_uuid = None
-    for feature in (data.get("features") or []) + extra_features:
+    for feature in features:
         props = feature.get("properties") or {}
         geometry = feature.get("geometry")
         if not geometry:
@@ -262,9 +289,10 @@ def convert_airport(path: Path, report: Report, palettes: dict[str, str],
     return icao, items, drawings, listed
 
 
-def convert(aviso_dir: Path, out_dir: Path, release: str | None, palettes: dict[str, str]) -> tuple[list[dict], dict[str, list[str]], Report]:
+def convert(aviso_dir: Path, out_dir: Path, release: str | None, palettes: dict[str, str],
+            looks: dict[str, dict] | None = None) -> tuple[list[dict], dict[str, list[str]], Report]:
     """Writes datasets/maps/aviso-<icao>.geojson for every AVISO file, in the palette `palettes`
-    names for the airport (its ASR's choice) or the file's default.
+    names for the airport (its ASR's choice) or the file's default; `looks` as in convert_airport.
     Returns (manifest layer entries, {ICAO: item uuids its AVISO profile lists}, Report)."""
     report = Report()
     layers: list[dict] = []
@@ -294,7 +322,7 @@ def convert(aviso_dir: Path, out_dir: Path, release: str | None, palettes: dict[
     for path in sorted(aviso_dir.glob("*.geojson")):
         if not re.fullmatch(r"[A-Za-z]{4}", path.stem):
             continue
-        icao, items, drawings, listed = convert_airport(path, report, palettes, closures.pop(path.stem.upper(), None))
+        icao, items, drawings, listed = convert_airport(path, report, palettes, closures.pop(path.stem.upper(), None), looks)
         if icao in profile_items:
             raise SystemExit(f"AVISO {icao}: two files for one airport ({path.name})")
         if not drawings:
