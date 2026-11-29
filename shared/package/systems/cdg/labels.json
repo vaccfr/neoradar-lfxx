@@ -9,14 +9,13 @@
     "tagPositioning": {
       "rotationEnabled": true,
       "stepDegrees": 45,
-      "snapWhileDragging": true,
       "minLeaderLength": 60,
       "maxLeaderLength": 150,
       "initialBearing": 45,
       "initialLeaderLength": 85
     },
     "styleDefaults": {
-      "font": "B612MonoLFXX-Bold",
+      "font": "IosevkaFixedSS08-ExtendedBold",
       "fontWeight": "normal",
       "fontSize": 13,
       "detailedBackgroundColor": [25, 25, 25],

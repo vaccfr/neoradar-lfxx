@@ -198,9 +198,10 @@ the plot is the bare disc (`cdg/track`), and each label style variant's `leaderB
 flow's letters (`text`) 13 px from the aircraft towards the tag, in the tag's font and the track
 colour (alerts included), with the leader starting 22 px out, beyond them (client with
 `leaderBase`). The letters go round the disc with the tag: the CDG airborne `tagPositioning` puts
-a new tag up and right (`initialBearing` 45, 85 px to its centre) and keeps it on the eight 45
-degree positions while it is dragged (`snapWhileDragging`), 60 to 150 px out, so the letters take
-one of eight places too. IRMA's airborne tags start and stay within the same distances, but drag freely. They were first 4 x 6 stroke glyphs under the disc (`font/A`…`font/Z`,
+a new tag up and right (`initialBearing` 45, 85 px to its centre); it drags freely, 60 to 150 px
+out, and shift-click turns it one of the eight 45 degree positions (`rotationEnabled`), whose
+lattice also places the letters, so they take one of eight places. IRMA's airborne tags start and
+stay within the same distances and drag freely too. They were first 4 x 6 stroke glyphs under the disc (`font/A`…`font/Z`,
 still in `shapes.json` with the old composites `cdg/arrsouth`…): too small, and scaled up they
 blurred or outgrew the tag text. The CDG disc is three filled rectangles kept inside a 4.5 px radius (every client
 fills rectangles) under a 1 px ring at 4.5 px, whose anti-aliased edge makes the disc round: the
@@ -262,12 +263,14 @@ their text could not be read over the map.
 
 Rules and expressions shared by both live in `expressions.json`; `lists.yaml` is shared too.
 
-Every system draws tags and route-draw labels in B612 Mono LFXX Bold (`fonts/B612MonoLFXX-Bold.ttf`): Airbus/ENAC's
-cockpit-display font B612 Mono Bold, with a bar added in the zero so 0 and O differ (B612 draws
-them alike). `scripts/font_zero.py` makes it from upstream's `B612Mono-Bold.ttf`. SIL OFL, no
-reserved name: keep `B612-OFL.txt` beside it. 12 px takes the width and line height of 13 px
-EuroScope, with taller capitals; the airborne tags are 13 px, since the pastel track colours on
-the grey map read poorly at 12. A thinner stroke (`textWeight` -0.15) was tried and read worse.
+Every system draws tags and route-draw labels in Iosevka Fixed SS08 Extended Bold
+(`fonts/IosevkaFixedSS08-ExtendedBold.ttf`, from the `PkgTTF-IosevkaFixedSS08` release of
+<https://github.com/be5invis/Iosevka>, unmodified): a narrower monospace than B612 Mono (0.60 em a
+cell against 0.65 at the same capital height), closer to the condensed lettering on the Paris
+scopes, so tags take less room. Its zero is marked, so 0 and O differ, and it has the trend arrows
+(U+2197, U+2198). SIL OFL: keep `Iosevka-OFL.txt` beside it. The narrower plain-width Iosevka read
+squashed; B612 Mono (with a barred zero added) was used until 2612.8. The airborne tags are 13 px,
+since the pastel track colours on the grey map read poorly at 12.
 
 **Squawks** are allocated by the NeoRadar server (provider `Server`); the vACC's allocator is set
 in the hub, not in the package, so the manifest carries no `squawk` section. Each system's policy

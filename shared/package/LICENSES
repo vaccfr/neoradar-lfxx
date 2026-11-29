@@ -1,3 +1,3 @@
 Unless specified otherwise, the content of this folder follows the same license as the one on the main GitHub Repo https://github.com/vaccfr/neoradar-lfxx
 
-The font "B612 Mono LFXX" (fonts/B612MonoLFXX-Bold.ttf) is B612 Mono Bold by the B612 Project Authors (Airbus, ENAC, Intactile Design; https://github.com/polarsys/b612), with a bar added in the zero. It is licensed under the SIL Open Font License 1.1, in fonts/B612-OFL.txt.
+The font "Iosevka Fixed SS08 Extended Bold" (fonts/IosevkaFixedSS08-ExtendedBold.ttf) is Iosevka by Renzhi Li (Belleve Invis; https://github.com/be5invis/Iosevka), unmodified. It is licensed under the SIL Open Font License 1.1, in fonts/Iosevka-OFL.txt.

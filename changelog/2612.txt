@@ -64,3 +64,10 @@ Radar systems (both cdg and neoirma)
 2612.7
 - Emergency descent arrow in the airborne tags no longer double-bolded: the tags already use
   B612 Mono Bold, and the extra bold weight thickened it further.
+
+2612.8
+- Tags in Iosevka Extended Bold instead of B612 Mono: narrower letters (about 8% per character
+  at the same height), closer to the condensed lettering on the Paris scopes, so tags take less
+  room. 0 and O still differ, and the trend arrows are unchanged.
+- CDG tags drag freely, like IRMA's, instead of jumping between the eight 45 degree positions;
+  shift-click still turns them one position.
