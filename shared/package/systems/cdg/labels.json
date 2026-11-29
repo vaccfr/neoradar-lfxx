@@ -100,7 +100,6 @@
             {
               "itemName": "text",
               "value": ["=emmergencyDescentArrow"],
-              "fontWeight": "bold",
               "color": [218, 89, 50],
               "backgroundColor": [1, 1, 1]
             },
@@ -334,7 +333,6 @@
             {
               "itemName": "text",
               "value": ["=emmergencyDescentArrow"],
-              "fontWeight": "bold",
               "color": [218, 89, 50],
               "backgroundColor": [1, 1, 1]
             },
@@ -564,7 +562,6 @@
             {
               "itemName": "text",
               "value": ["=emmergencyDescentArrow"],
-              "fontWeight": "bold",
               "color": [218, 89, 50],
               "backgroundColor": [1, 1, 1]
             },
@@ -736,7 +733,6 @@
             {
               "itemName": "text",
               "value": ["=emmergencyDescentArrow"],
-              "fontWeight": "bold",
               "color": [218, 89, 50],
               "backgroundColor": [1, 1, 1]
             },
