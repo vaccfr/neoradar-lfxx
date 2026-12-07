@@ -71,3 +71,10 @@ Radar systems (both cdg and neoirma)
   room. 0 and O still differ, and the trend arrows are unchanged.
 - CDG tags drag freely, like IRMA's, instead of jumping between the eight 45 degree positions;
   shift-click still turns them one position.
+
+2612.9
+- vIFF CDM plugin 0.2.2-alpha. The TOBT and CDM tag menus open again (before, clicking the
+  TOBT column did nothing) and are sized to their contents.
+- New in the TOBT and CDM menus at CDM airports: TOBT = EOBT, TOBT = event slot, and Edit EOBT
+  (sends a new EOBT to vIFF, master or not; the flight plan's EOBT is not changed).
+- New command: .cdm resetmaster ICAO [ICAO] [ICAO] removes a master left behind.
