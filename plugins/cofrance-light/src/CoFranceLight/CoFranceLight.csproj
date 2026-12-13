@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <RootNamespace>CoFranceLight</RootNamespace>
+    <AssemblyName>CoFranceLight</AssemblyName>
+    <IsPackable>false</IsPackable>
+    <Version>0.2.0</Version>
+  </PropertyGroup>
+  <ItemGroup>
+    <!-- Compile-only: the client supplies its own PluginSdk at runtime, so the plugin's output must not carry one. -->
+    <ProjectReference Include="$(PluginSdkProject)">
+      <Private>false</Private>
+      <ExcludeAssets>runtime</ExcludeAssets>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="CoFranceLight.Tests" />
+  </ItemGroup>
+</Project>

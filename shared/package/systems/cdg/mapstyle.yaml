@@ -1,4 +1,6 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/neoradar-project/schemas/main/systems/mapstyle.schema.json
+# The 4-Flight look for the client interface (themes/4-Flight.json), unless the controller picks another.
+theme: 4-Flight
 inactiveSectorBackgroundColor: [42, 44, 48]
 activeSectorBackgroundColor: [33, 33, 33]
 

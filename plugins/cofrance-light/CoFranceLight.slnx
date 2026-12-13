@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/CoFranceLight/CoFranceLight.csproj" />
+  <Project Path="tests/CoFranceLight.Tests/CoFranceLight.Tests.csproj" />
+</Solution>

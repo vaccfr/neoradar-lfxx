@@ -78,3 +78,24 @@ Radar systems (both cdg and neoirma)
 - New in the TOBT and CDM menus at CDM airports: TOBT = EOBT, TOBT = event slot, and Edit EOBT
   (sends a new EOBT to vIFF, master or not; the flight plan's EOBT is not changed).
 - New command: .cdm resetmaster ICAO [ICAO] [ICAO] removes a master left behind.
+
+2612.10 (needs NeoRadar 0.5)
+- 4-Flight interface theme, shipped in the package and suggested by every system: it is drawn as
+  soon as the package loads, unless you have chosen another theme in General Settings, Appearance
+  (choose "Use the system's theme" to get it back).
+- Title bar after 4-Flight's Global Menu: light grey, the UTC clock first in large black figures,
+  then the menu, the window buttons and the profile tabs; on the right the session, the PRIM, VFR
+  and GND filters (lit blue when on), the level filter, the transition altitude and the range last.
+  Inset windows get the same light header.
+- Windows and dialogs in 4-Flight's dark slate with black frames, dark title strips with white
+  monospace titles and boxed caption buttons; CoFrance's colours for buttons, inputs, menus,
+  toasts and alerts.
+- The old themes/4-Flight.json to copy by hand is gone: delete your copy from your themes folder
+  if you made one, or it is listed as a second "4-Flight".
+- New plugin, CoFrance Light (needs a NeoRadar with plugin SDK 0.1.4; approve it in Plugin
+  Settings): 4-Flight's Global Menu drawn over the top of the radar: the UTC clock; the
+  Surveillance (profiles), Setup, OPSUP, Flight data, Tools and Status menus; the CWP mode, OEs,
+  pending coordinations and messages; the VFR, GND and PRIM filter buttons; the level filter with
+  Default; See ALL; and the speed vector. Click a field for its list, or turn the mouse wheel over it. Use
+  it with the new "4-Flight CoFrance Light" theme, which hides the same controls from NeoRadar's
+  title bar; "CoFrance Light top bar" in the Insets & Plugin Windows menu hides or shows the bar.

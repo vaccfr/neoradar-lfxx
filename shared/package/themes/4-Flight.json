@@ -1,0 +1,403 @@
+{
+  "$schema": "https://raw.githubusercontent.com/neoradar-project/schemas/refs/heads/main/theme.schema.json",
+  "name": "4-Flight",
+  "description": "The French 4-Flight HMI (VOPS rev M) with CoFrance's colours: the light Global Menu as the title bar and inset headers, clock first and range last; dark slate windows with black frames, dark title strips and monospace titles; steel blue for on and selected",
+  "colors": {
+    "FG1": "#FFE6E9EB",
+    "FG2": "#FFB9B9B9",
+    "Text.Secondary": "#FFCDCDCD",
+    "Text.Dim": "#FF6C7577",
+    "Text.OnFilled": "#FFFFFFFF",
+    "Text.OnBright": "#FF141414",
+
+    "TitleBar": "#FF21282C",
+    "ToolWindow.Header": "#FF21282C",
+    "ToolWindow.Body": "#FF2B3336",
+    "ToolBar": "#FF21282C",
+    "Window": "#FF2B3336",
+    "Border0": "#FF4D5356",
+    "Border.Subtle": "#26FFFFFF",
+    "Surface.Deepest": "#FF141819",
+    "Surface.LoaderTrack": "#FF4D5356",
+    "Selection": "#667CAECE",
+    "Disabled.Bg": "#782B3336",
+
+    "Row.Bg": "#FF2B3336",
+    "Row.Border": "#FF1F2326",
+    "Row.Hover": "#FF3A4448",
+    "Row.Inherited": "#FF262D30",
+
+    "List.HeaderBg": "#FF2B3336",
+    "List.BodyBg": "#FF525A5D",
+    "List.Border": "#FF000000",
+    "ScrollBar.Track": "#FF3C4349",
+    "ScrollBar.Thumb": "#FF141819",
+    "ScrollBar.ThumbHover": "#FF969696",
+    "ScrollBar.ThumbPressed": "#FFB9B9B9",
+    "ScrollBar.Arrow": "#FFB9B9B9",
+    "Bevel.Light": "#FF4D5356",
+    "Bevel.Dark": "#FF1F2326",
+    "Caption.Box": "#FF000000",
+
+    "Accent": "#FF557F99",
+    "Accent.Info": "#FF2E90D5",
+    "Accent.InfoHover": "#FF4AA2E0",
+    "Accent.Highlight": "#FF7CAECE",
+    "Accent.Secondary": "#FF466B82",
+    "Accent.Subtle": "#1A557F99",
+
+    "Success": "#FF325A32",
+    "Success.Bright": "#FFA0D8B4",
+    "Success.Dark": "#FF2A4A2A",
+    "Success.Hover": "#FF3C6E3C",
+    "Success.Subtle": "#1AA0D8B4",
+    "Success.SubtleHover": "#33A0D8B4",
+    "Success.Indicator": "#FF32C832",
+
+    "Danger": "#FFDC3C28",
+    "Danger.Text": "#FFE75252",
+    "Danger.Dark": "#FF8C2A1E",
+    "Danger.Hover": "#FFE65040",
+    "Danger.Subtle": "#FF5F3336",
+    "Danger.DeepBg": "#FF6E2A22",
+
+    "Warning": "#FFE6C846",
+    "Warning.Gold": "#FFE7DA52",
+    "Warning.Subtle": "#1AE6C846",
+
+    "Caption.Icon": "#FF3D3D3D",
+    "Caption.Hover": "#FF4D5356",
+    "Caption.Close": "#FFDC3C28",
+
+    "Toolbar.ItemBg": "#FF3C4349",
+    "Toolbar.ItemHover": "#FF4D5356",
+    "Toolbar.ItemBorder": "#FF000000",
+    "Toolbar.Text": "#FFDCE1E4",
+    "Toolbar.TextDim": "#FFB9B9B9",
+    "Toolbar.ActiveBg": "#FF557F99",
+    "Toolbar.ActiveBgHover": "#FF6A93AD",
+    "Toolbar.PopupBg": "#FF2C3337",
+    "Toolbar.SessionDangerBg": "#FFDC3C28",
+    "Toolbar.SessionDangerBgHover": "#FFE65040",
+
+    "Tab.ItemBg": "#FF2B3336",
+    "Tab.ItemBgSelected": "#FF4D5356",
+    "Tab.TextDim": "#FFB9B9B9",
+    "Tab.GripColor": "#FF4D5356",
+    "Tab.GripColorSelected": "#FFB9B9B9",
+    "Tab.AddBg": "#FF2B3336",
+    "Tab.AddBgHover": "#FF3A4448",
+    "Tab.AddIcon": "#FFB9B9B9",
+    "Tab.AddIconHover": "#FFFFFFFF",
+
+    "Input.Bg": "#FF3C4349",
+    "Input.Border": "#FF666565",
+    "Dropdown.PopupBg": "#FF2C3337",
+    "Dropdown.ItemBg": "#FF2C3337",
+    "Dropdown.ItemHover": "#FF5096B4",
+    "Dropdown.ItemSelected": "#FF1E1E1E",
+    "Dropdown.ItemBorder": "#FF000000",
+
+    "Fp.InputBg": "#FF32393F",
+    "Fp.InputBorder": "#FF555658",
+    "Fp.InputText": "#FFFFFFFF",
+    "Fp.InputDisabled": "#FF848484",
+    "Fp.ButtonDisabled": "#FF1A2023",
+    "Fp.ButtonBg": "#FF222A2D",
+    "Fp.ButtonOutline": "#FF555658",
+
+    "Action.Background": "#FF2C3337",
+    "Action.HeaderBg": "#FF21282C",
+    "Action.Border": "#FF000000",
+    "Action.Text": "#FFE6E9EB",
+    "Action.TextPlaceholder": "#FFB9B9B9",
+    "Action.ButtonHover": "#FF4D5356",
+    "Action.InputBg": "#FF3C4349",
+    "Action.InputFocus": "#FF7CAECE",
+    "Action.Selected": "#FF557F99",
+
+    "Toggle.Default": "#FF3C4349",
+    "Freq.Primary": "#FF325A32",
+
+    "Chat.HeaderBg": "#FF21282C",
+    "Chat.InputBg": "#FF3C4349",
+    "Chat.FocusTagBg": "#FF4D5356",
+
+    "Toast.Bg": "#FFEEEFD1",
+    "Toast.Fg": "#FF141414",
+    "Toast.Success.Bg": "#FF325A32",
+    "Toast.Success.Fg": "#FFFFFFFF",
+    "Toast.Warning.Bg": "#FFE6C846",
+    "Toast.Warning.Fg": "#FF141414",
+    "Toast.Error.Bg": "#FFDC3C28",
+    "Toast.Error.Fg": "#FFFFFFFF"
+  },
+  "components": {
+    "titleBar": {
+      "background": "#FFF0F0F0",
+      "border": { "width": [0, 0, 1, 0], "color": "#FF50595F" },
+      "edge": "flat",
+      "height": 28,
+      "padding": [0, 6, 0, 0],
+      "gap": 6,
+      "clock": {
+        "background": "#00000000",
+        "border": { "width": [0, 1, 0, 0], "color": "#FF6E8CC5" },
+        "edge": "flat",
+        "padding": [0, 8],
+        "text": "#FF000000",
+        "font": "Roboto Mono",
+        "size": 18,
+        "weight": "bold",
+        "width": 112
+      }
+    },
+    "insetHeader": {
+      "background": "#FFF0F0F0",
+      "border": { "width": [0, 0, 1, 0], "color": "#FF6E8CC5" },
+      "edge": "flat",
+      "height": 24,
+      "icon": { "text": "#FF3D3D3D" },
+      "title": { "text": "#FF000000", "font": "Inter", "size": 11, "weight": "bold" }
+    },
+    "toolbarGroup": {
+      "separator": { "background": "#FFC2C2C2", "width": 1, "height": 18, "visible": true },
+      "windows": { "gap": 6 },
+      "altitudes": { "separator": { "background": "#FFC2C2C2", "height": 18 } },
+      "filters": { "separator": { "background": "#FFC2C2C2", "height": 18 } },
+      "levels": { "separator": { "background": "#FFC2C2C2", "height": 18, "visible": true } },
+      "session": { "separator": { "background": "#FFC2C2C2", "height": 18, "visible": true } }
+    },
+    "toolbarIcon": {
+      "background": "#00000000",
+      "border": { "width": 1, "color": "#00000000" },
+      "edge": "flat",
+      "radius": 0,
+      "glyph": { "text": "#FF3D3D3D" },
+      "hover": { "background": "#FFD7E1EC", "border": { "color": "#FF6E8CC5" } },
+      "pressed": { "background": "#FFCDDBEA" }
+    },
+    "toolbarButton": {
+      "background": "#00000000",
+      "text": "#FFDCE1E4",
+      "border": { "width": 0 },
+      "edge": "flat",
+      "radius": 0,
+      "padding": [0, 8],
+      "height": 20,
+      "font": "Roboto Mono",
+      "size": 12,
+      "weight": "regular",
+      "case": "asWritten",
+      "accent": { "width": 0 },
+      "hover": { "background": "#FF5096B4", "text": "#FF141414" },
+      "pressed": { "background": "#FF557F99", "text": "#FFFFFFFF" },
+      "disabled": { "opacity": 0.45 }
+    },
+    "toolbarToggle": {
+      "background": "#FFF0F0F0",
+      "text": "#FF3D3D3D",
+      "border": { "width": 1, "color": "#FFA9A9A9" },
+      "edge": "flat",
+      "radius": 0,
+      "padding": [0, 7],
+      "height": 20,
+      "opacity": 1,
+      "font": "Inter",
+      "size": 11,
+      "weight": "bold",
+      "case": "upper",
+      "accent": { "side": "bottom", "width": 2, "color": "#00000000" },
+      "hover": { "background": "#FFE4EBF3", "text": "#FF000000", "border": { "color": "#FF6E8CC5" } },
+      "pressed": { "background": "#FFCDDBEA", "text": "#FF000000" },
+      "disabled": { "opacity": 0.45 },
+      "on": {
+        "background": "#FFD9D9D9",
+        "text": "#FF1F7FC9",
+        "border": { "color": "#FF8495A3" },
+        "accent": { "color": "#FF37B3FF" },
+        "hover": { "background": "#FFD0D9E2", "text": "#FF1F7FC9" },
+        "pressed": { "background": "#FFC4CED8", "text": "#FF1F7FC9" }
+      }
+    },
+    "toolbarDropdown": {
+      "background": "#FFFFFFFF",
+      "text": "#FF000000",
+      "border": { "width": 1, "color": "#FF8494A2" },
+      "edge": "flat",
+      "radius": 0,
+      "padding": [0, 5],
+      "height": 20,
+      "opacity": 1,
+      "font": "Roboto Mono",
+      "size": 13,
+      "weight": "bold",
+      "case": "asWritten",
+      "accent": { "width": 0 },
+      "gap": 3,
+      "caret": { "text": "#FF3D3D3D", "size": 9, "visible": true },
+      "unit": {
+        "background": "#00000000",
+        "border": { "width": 0 },
+        "edge": "flat",
+        "radius": 0,
+        "padding": [0, 4],
+        "text": "#FF3D3D3D",
+        "font": "Inter",
+        "size": 11,
+        "weight": "regular",
+        "case": "asWritten"
+      },
+      "hover": { "background": "#FFFFFFFF", "text": "#FF000000", "border": { "color": "#FF6E8CC5" } },
+      "open": { "background": "#FFE4EBF3", "text": "#FF000000", "border": { "color": "#FF6E8CC5" } },
+      "pressed": { "background": "#FFCDDBEA", "text": "#FF000000" }
+    },
+    "readout": {
+      "text": "#FFFFFFFF",
+      "font": "Roboto Mono",
+      "weight": "bold"
+    },
+    "sessionPill": {
+      "background": "#FF50595F",
+      "text": "#FFFFFFFF",
+      "border": { "width": 0 },
+      "edge": "flat",
+      "radius": 0,
+      "height": 20,
+      "font": "Inter",
+      "size": 11,
+      "weight": "medium",
+      "hover": { "background": "#FF62696E" },
+      "connected": { "background": "#FF325A32", "hover": { "background": "#FF3C6E3C" } },
+      "warning": { "background": "#FFF26F00", "text": "#FFFFFFFF", "hover": { "background": "#FFFF8A26" } },
+      "danger": { "background": "#FFDC3C28", "text": "#FFFFFFFF", "hover": { "background": "#FFE65040" } },
+      "waiting": { "background": "#FF2E90D5", "text": "#FFFFFFFF", "hover": { "background": "#FF4AA2E0" } }
+    },
+    "tab": {
+      "background": "#00000000",
+      "text": "#FF3D3D3D",
+      "border": { "width": 1, "color": "#00000000" },
+      "edge": "flat",
+      "radius": 0,
+      "height": 22,
+      "font": "Inter",
+      "size": 12,
+      "weight": "regular",
+      "accent": { "width": 0 },
+      "hover": { "background": "#FFE4EBF3" },
+      "selected": { "background": "#FFD7E1EC", "text": "#FF000000", "border": { "color": "#FF6E8CC5" } },
+      "grip": { "text": "#FFA9A9A9", "selected": { "text": "#FF6E8CC5" } },
+      "star": { "text": "#FFA9A9A9", "hover": { "text": "#FFF26F00" } },
+      "close": { "text": "#FF6E6E6E", "hover": { "text": "#FF000000" } }
+    },
+    "tabStrip": {
+      "background": "#00000000",
+      "height": 22,
+      "add": {
+        "background": "#00000000",
+        "border": { "width": 0 },
+        "text": "#FF3D3D3D",
+        "hover": { "background": "#FFD7E1EC", "text": "#FF000000" }
+      }
+    },
+    "windowButton": {
+      "background": "#00000000",
+      "hover": { "background": "#FFD7E1EC" },
+      "pressed": { "background": "#FFCDDBEA" },
+      "glyph": { "text": "#FF3D3D3D", "hover": { "text": "#FF000000" } },
+      "close": { "background": "#00000000", "text": "#FF3D3D3D", "hover": { "background": "#FFDC3C28", "text": "#FFFFFFFF" } }
+    },
+    "toolWindow": {
+      "background": "ToolWindow.Body",
+      "border": { "width": 1, "color": "#FF000000" },
+      "edge": "flat",
+      "radius": 0
+    },
+    "toolWindowHeader": {
+      "background": "#FF2D3235",
+      "hatch": { "color": "#FF060A0B", "width": 1, "spacing": 4, "direction": "rising" },
+      "border": { "width": [0, 0, 1, 0], "color": "#FF000000" },
+      "edge": "flat",
+      "height": 20,
+      "padding": [0, 3, 0, 6],
+      "icon": { "visible": false },
+      "title": { "text": "#FFFFFFFF", "font": "Roboto Mono", "size": 11, "weight": "bold", "align": "left" }
+    },
+    "captionButton": {
+      "background": "#FF5E6872",
+      "border": { "width": 1, "color": "#FF000000" },
+      "edge": "flat",
+      "radius": 0,
+      "width": 13,
+      "gap": 2,
+      "glyph": { "text": "#FFDCE1E4", "size": 8 },
+      "hover": { "background": "#FF6B8093" },
+      "pressed": { "background": "#FF4C5E6A" },
+      "close": { "background": "#FF5E6872", "text": "#FFDCE1E4", "hover": { "background": "#FFDC3C28" } }
+    },
+    "listHeader": {
+      "background": "List.HeaderBg",
+      "text": "#FFDCE1E4",
+      "border": { "width": [0, 0, 1, 0], "color": "#FF000000" }
+    },
+    "listBody": {
+      "border": { "width": 0 },
+      "row": { "hover": { "background": "#FF62696E" }, "selected": { "background": "#FF1E1E1E", "hover": { "background": "#FF2B2B2B" } } }
+    },
+    "listBox": {
+      "background": "#FF29393B",
+      "border": { "width": 1, "color": "#FF000000" },
+      "edge": "flat",
+      "radius": 0,
+      "row": {
+        "text": "#FFDCE1E4",
+        "hover": { "background": "#FF5096B4", "text": "#FF141414" },
+        "selected": { "background": "#FF1E1E1E", "text": "#FFDCE1E4", "hover": { "background": "#FF1E1E1E" } }
+      }
+    },
+    "button": {
+      "background": "#FF2B3336",
+      "text": "#FFC8C8C8",
+      "border": { "width": 1, "color": "#FF787878" },
+      "edge": "flat",
+      "radius": 0,
+      "font": "Inter",
+      "weight": "medium",
+      "hover": { "background": "#FF3A4448", "border": { "color": "#FFFFFFFF" } },
+      "pressed": { "background": "#FF557F99" },
+      "disabled": { "opacity": 0.45 },
+      "primary": { "background": "#FF557F99", "text": "#FFFFFFFF", "border": { "color": "#FF7CAECE" } },
+      "success": { "background": "#FF325A32", "text": "#FFDCDCDC", "border": { "color": "#FF509650" } },
+      "danger": { "background": "#FF8C2A1E", "text": "#FFFFFFFF", "border": { "color": "#FFDC3C28" } },
+      "warn": { "background": "#FFE6C846", "text": "#FF141414", "border": { "color": "#FFB49B2E" } },
+      "update": { "background": "#FFF26F00", "text": "#FFFFFFFF", "border": { "color": "#FFFF8A26" } }
+    },
+    "input": {
+      "background": "#FF3C4349",
+      "text": "#FFDCE1E4",
+      "border": { "width": 1, "color": "#FF666565" },
+      "edge": "flat",
+      "radius": 0,
+      "caret": { "text": "#FFDCE1E4" },
+      "focused": { "border": { "color": "#FFBCBCBC" } },
+      "disabled": { "opacity": 0.5 }
+    },
+    "panel": {
+      "background": "#FF262D30",
+      "border": { "width": 1, "color": "#FF000000" },
+      "edge": "flat",
+      "radius": 0
+    }
+  },
+  "layout": {
+    "titleBar": {
+      "left": ["clock", "menu", "windows", "tabs", "pin"],
+      "right": ["session", "filters", "altitudes", "levels", "range"]
+    },
+    "insetHeader": {
+      "left": ["title", "pin"],
+      "right": ["filters", "altitudes", "levels", "range"]
+    }
+  },
+  "icons": "lucide"
+}

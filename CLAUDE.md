@@ -45,7 +45,9 @@ Controller Pack install (e.g. `~/Documents/FrenchVACC`) is already one.
 | `scripts/validate.js` | Schema check of built packages (ajv), plus every `=rule`, `$expression`, shape and `#system` reference in the systems |
 | `shared/package/` | Copied into every package: systems, fonts, images, sounds, plugins |
 | `shared/package/cdm/` | `CDMconfig.xml` for the vIFF CDM plugin (French vACC's, FTP fields blank); its rate and taxi-zone files are downloaded from `vaccfr/vIFF-CDM` |
-| `shared/package/plugins/` | Plugins as `.nrplugin` archives (now `vIFF-CDM-alpha`); `build.py` lists each in the manifest's `plugins` |
+| `shared/package/themes/` | `4-Flight.json`, the client interface theme (NeoRadar 0.5+); every system's `mapstyle.yaml` suggests it with `theme: 4-Flight`. `4-Flight CoFrance Light.json` is the same with the title bar groups the plugin draws hidden; no system suggests it. Sources and limits in docs/maintaining.md |
+| `shared/package/plugins/` | Plugins as `.nrplugin` archives (`vIFF-CDM-alpha`, `cofrance-light`); `build.py` lists each in the manifest's `plugins` |
+| `plugins/cofrance-light/` | Source and tests of the CoFrance Light plugin (C#, plugin SDK 0.1.4+): 4-Flight's Global Menu drawn over the radar. `scripts/build-plugins.sh` tests and packs it into `shared/package/plugins` |
 | `shared/package/systems/` | The three static systems: `neoirma` (stripless IRMA: every approach but CDG and Orly, and the one ground look, used by every AVISO), `cdg` (Paris-CDG approach; its ground is `#neoirma`) and `orly` (Paris-Orly approach: neoIRMA's tags, mapstyle and policy, copied, with CoFrance's Paris-Orly letters and colours; its ground is `#neoirma`). Tracks are vector shapes in `shapes.json` |
 | `backup/` | The systems, sprite atlas and tag-format generator before the two-system cleanup. Not built, kept for reference (trails are vector shapes now; the package has no sprite atlas) |
 | `diffs/`, `transforms/` | Patches and text replacements applied to source files during `assemble` |
@@ -58,6 +60,7 @@ scripts/build-all.sh ~/Documents/FrenchVACC [LFXX]               # needs neorada
 python scripts/build.py assemble --source <tree> [--only IDS]
 python scripts/build.py finalize [--only IDS]
 node scripts/validate.js <schemas checkout> build/*/package      # ajv@8 + js-yaml@4 resolvable
+NEORADAR_PLUGINSDK_DIR=<plugin-sdk> scripts/build-plugins.sh     # .NET 10; tests and packs the plugins built here
 ```
 
 ## Things that are easy to get wrong
@@ -90,6 +93,11 @@ node scripts/validate.js <schemas checkout> build/*/package      # ajv@8 + js-ya
 - **Shapes fill axis-aligned rects and full circles in the client** (circles from client 0.4.4).
   Any other polygon with `fill` draws as an outline. Put 1 px vertical strokes on half pixels:
   the client snaps them to pixel centres but not diagonals (see the CDG letters in docs/maintaining.md).
+- **The theme's flyouts are dark on purpose.** The client draws its flyout text in `FG1` on
+  `Toolbar.PopupBg`, and the level and range lists' rows as `toolbarButton`; so `toolbarButton`
+  is a dark menu row, and `toolbarDropdown` and `toolbarToggle` (which extend it) set every value
+  for the light bar themselves. Check a theme change with the client's resolver: no refusal in
+  `client.log` (`[ThemeManager] Theme 4-Flight: ...`).
 - **The server's data is separate.** `server-dataset.json` is uploaded with
   `neoradar-cli push-dataset`; procedure rules and runway preferences are server config, not
   part of the package.

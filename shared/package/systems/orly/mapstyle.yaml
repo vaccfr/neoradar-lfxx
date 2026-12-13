@@ -1,4 +1,6 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/neoradar-project/schemas/main/systems/mapstyle.schema.json
+# The 4-Flight look for the client interface (themes/4-Flight.json), unless the controller picks another.
+theme: 4-Flight
 # CoFrance Lyon's colours (0_CCA_Lyon: basemap 71, AoR 51,56,51 edged 124,136,117) as live
 # ownership: unowned airspace and the ground in the basemap grey, the airspace you own in the AoR
 # green-grey. Orly's own CoFrance map has one flat fill over all of it, left out by the build

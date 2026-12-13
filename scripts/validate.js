@@ -33,6 +33,7 @@ const SCHEMAS = [
   "systems/policy.schema.json",
   "datasets/map-layer.schema.json",
   "datasets/radars.schema.json",
+  "theme.schema.json",
 ];
 const SYSTEM_FILES = {
   expressions: "systems/expressions.schema.json",
@@ -121,9 +122,39 @@ function checkReferences(pkg) {
   }
 }
 
+// The client offers a theme from the package's themes folder only when it is a .json file directly in
+// it and at most 256 KiB; a mapstyle "theme" that names none of them, nor a built-in theme, draws Default.
+const THEME_MAX_BYTES = 262144;
+const BUILT_IN_THEMES = ["Default", "Radar Grey", "NeoRadar Ink", "NeoRadar Paper", "Classic", "Flat", "Segmented"];
+function checkThemes(pkg) {
+  const dir = path.join(pkg, "themes");
+  const files = fs.existsSync(dir) ? fs.readdirSync(dir, { withFileTypes: true }).filter((e) => e.isFile() && e.name.endsWith(".json")) : [];
+  for (const e of files) {
+    const f = path.join(dir, e.name);
+    const size = fs.statSync(f).size;
+    if (size > THEME_MAX_BYTES) {
+      total++;
+      bad++;
+      console.log(`TOO LARGE ${path.relative(pkg, f)}: ${size} bytes, the client offers a theme of at most ${THEME_MAX_BYTES}`);
+      continue;
+    }
+    check(pkg, f, "theme.schema.json");
+  }
+  const offered = new Set([...BUILT_IN_THEMES, ...files.map((e) => e.name.replace(/\.json$/, ""))].map((n) => n.trim().toLowerCase()));
+  for (const f of walk(path.join(pkg, "systems")).filter((f) => path.basename(f) === "mapstyle.yaml")) {
+    const theme = read(f).theme;
+    if (theme === undefined) continue;
+    total++;
+    if (typeof theme === "string" && offered.has(theme.trim().toLowerCase())) continue;
+    bad++;
+    console.log(`UNRESOLVED ${path.relative(pkg, f)}: theme ${JSON.stringify(theme)} is in neither themes/ nor the client's built-in themes`);
+  }
+}
+
 for (const pkg of packages) {
   const before = { total, bad };
   checkReferences(pkg);
+  checkThemes(pkg);
   check(pkg, path.join(pkg, "manifest.json"), "package/manifest.schema.json");
   for (const f of walk(path.join(pkg, "systems"))) {
     const base = path.basename(f).replace(/\.(json|ya?ml)$/, "");

@@ -28,13 +28,34 @@ The systems before this change are kept in [backup/](backup/README.md).
 
 ## 4-Flight UI theme
 
-[themes/4-Flight.json](themes/4-Flight.json) gives the NeoRadar window the colours of the French
-4-Flight HMI (sampled from the VOPS manual, rev M): grey-teal windows and lists, dark slate bars,
-white text, 4-Flight blue, green, yellow and orange. 4-Flight's light global menu is left out: the
-client paints dialog buttons, tabs and selected rows with the toolbar colours under white text. It changes the client's interface only, not
-the radar systems. A package cannot install a theme, so each controller copies the file into
-`Documents\NeoRadar\themes\` (`~/.local/share/NeoRadar/themes/` on Linux) and picks "4-Flight" in
-the client's settings. It overrides 70 of the client's colour tokens; the rest keep the default.
+The package ships [4-Flight](shared/package/themes/4-Flight.json), a NeoRadar 0.5 interface theme
+after the French 4-Flight HMI (VOPS manual rev M) in CoFrance's colours. The title bar is
+4-Flight's light Global Menu: the clock first, then the menu, windows and profile tabs; on the
+right the session, the filters, the level filter, the transition altitude and the range last. The
+windows and dialogs are 4-Flight's dark slate ones with black frames and monospace titles. It
+changes the client's interface only, not the radar systems.
+
+Every system of the package suggests it, so it is drawn as soon as the package loads, unless the
+controller has chosen another theme in General Settings, Appearance, or pinned one to the system.
+To go back to it, choose **Use the system's theme** there. See
+[the maintainer guide](docs/maintaining.md#the-4-flight-theme) for what it is made from and its limits.
+
+## CoFrance Light plugin
+
+The package also ships the CoFrance Light plugin (`cofrance-light.nrplugin`, source in
+[plugins/cofrance-light](plugins/cofrance-light)), the first part of a CoFrance for NeoRadar. It
+draws 4-Flight's Global Menu as a bar over the top of the radar: the UTC clock, the Surveillance,
+Setup, OPSUP, Flight data, Tools and Status menus, the CWP mode and OEs, pending coordinations, the
+chat, the VFR, GND and PRIM filter buttons, the level filter with Default, See ALL and the speed
+vector with its unit. A click on a field opens its list, the mouse wheel
+steps it, and the bar follows every change made elsewhere (a hotkey, another profile tab). It needs
+a NeoRadar with plugin SDK 0.1.4 or later, and the controller approves it in Plugin Settings.
+
+With the plugin, choose the **4-Flight CoFrance Light** theme in General Settings, Appearance: it is
+4-Flight with the client's own clock, tabs, filters, level, transition altitude and range hidden
+from the title bar, which keeps the menu, the window buttons, the pin and the session. Without the
+plugin, keep **4-Flight**, which the systems suggest. The plugin's menu entry, **CoFrance Light top
+bar** in the Insets & Plugin Windows menu, hides or shows the bar.
 
 ## Documentation
 

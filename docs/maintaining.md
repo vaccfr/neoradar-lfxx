@@ -316,6 +316,92 @@ Profiles are converted from the ASRs on every build, then `finalize` adds:
 
 To change a profile, change its ASR upstream.
 
+### The 4-Flight theme
+
+`shared/package/themes/4-Flight.json` is the client interface theme (NeoRadar 0.5 or later); it
+changes windows, bars and dialogs, never targets, tags, maps or the package's lists. The package
+ships it in its `themes/` folder, and each system's `mapstyle.yaml` suggests it (`theme: 4-Flight`):
+the client draws it until the controller picks another theme or pins one to the system. The theme
+format is the client's [Themes page](https://github.com/neoradar-project/docs/blob/main/docs/05-themes-and-assets/themes.md);
+`validate.js` checks the file against `theme.schema.json`, the 256 KiB limit, and that every
+suggested name is a theme the package or the client has.
+
+Where the look comes from:
+
+| Part | Source | Look |
+| --- | --- | --- |
+| Title bar and inset headers | VOPS rev M, 1.2 "Global menu" and 1.6 (secondary image) | Light Swing bar `#F0F0F0`, `#3D3D3D` text, black Roboto Mono bold clock first with a blue `#6E8CC5` rule; open/hover light blue `#D7E1EC` framed `#6E8CC5`; level and range fields white framed `#8494A2`; filters lit blue `#37B3FF` with a blue underline; range last |
+| Order of the bar | VOPS 1.2 | Left: clock, menu, windows, profile tabs, pin. Right: session, filters (4-Flight's VFR/MIL), altitudes (the 225/655 level filter), transition altitude, range |
+| Windows and dialogs | VOPS (departure list, Modify SFPL), CoFrance `CoFrance.toml` `[colors]` | Slate `#2B3336` bodies, black frames, `#21282C` title strips with white Roboto Mono bold titles, steel-grey boxed caption buttons, outlined buttons, `#3C4349` inputs |
+| Menus and flyouts | VOPS 1.6 Radar Menu, CoFrance listbox colours | Dark `#2C3337`, hover `#5096B4` with dark text, selected `#1E1E1E` |
+| On, accent, alerts | CoFrance | Steel blue `#557F99` / `#7CAECE`, green `#325A32`, orange `#F26F00`, red `#DC3C28`, yellow `#E6C846` |
+
+Things the client decides that the theme cannot change:
+
+- **Flyouts stay dark.** 4-Flight's global menu drops light menus, but the client draws the
+  settings, tab and session flyouts' text in `FG1` (light, for the dark windows) on
+  `Toolbar.PopupBg`, so that token stays dark. The level and range lists draw their rows as
+  `toolbarButton`, which is why `toolbarButton` is styled as a dark menu row and
+  `toolbarDropdown` and `toolbarToggle` set every value themselves rather than inherit it.
+- **No hatching.** 4-Flight's title strips are hatched; a theme sets solid colours only.
+- **No 4-Flight-only controls.** `layout` orders and hides the client's groups; it cannot add
+  4-Flight's Default, See ALL, MIL, sector configuration or message counter, and plugins cannot
+  add title bar controls (only entries in the Insets & Plugin Windows menu). The CoFrance Light
+  plugin draws its own bar over the radar instead (below).
+- **Dynamic lists keep the package's colours** (`lists.yaml`), as the client gives the package
+  precedence there.
+
+To change the theme, copy it in the client (General Settings, Appearance, Copy to My Themes), edit
+the copy, which the client re-applies on each save, then put the finished file back here. A
+package theme is read when the package loads, so a change in the package needs a reload.
+
+`4-Flight CoFrance Light.json` is the same theme with the title bar's `clock`, `tabs`, `filters`,
+`altitudes`, `levels` and `range` groups in `layout.titleBar.hidden`, for controllers running the
+CoFrance Light plugin, which draws them. No system suggests it, because a controller without the
+plugin would lose those controls; a change to `4-Flight.json` goes into it too (only its `name`,
+`description` and title bar `layout` differ).
+
+### The CoFrance Light plugin
+
+`plugins/cofrance-light/` is the source of `shared/package/plugins/cofrance-light.nrplugin`, a C#
+plugin (manifest name `CoFrance Light`, never to be renamed: settings and menu ids hang off it). It
+is structured as features (`Common/FeatureHost`, one folder per feature) so the fuller CoFrance can
+grow in it; today it has one, `TopBar/`: a `MainScreen` screen at ZOrder 95 that draws 4-Flight's
+Global Menu, 30 px high, over the top of the main radar. Icons are line art built from rectangles and
+lines (`TopBar/Icons.cs`), since the SDK draws no images or polygons.
+
+| 4-Flight | NeoRadar | A click or the wheel calls |
+| --- | --- | --- |
+| Clock `HH:MM:SS` UTC, bold monospace | the plugin's 1 s timer | nothing |
+| Surveillance: <profile> | `Display.GetOpenProfiles` | `Display.SelectProfile`; profile actions |
+| Setup, OPSUP, Flight data, Tools, Status | `Actions.GetActions`, curated by name in `MenuCatalogue` (a missing action is left out); ticks from `Actions.IsOn` | `Actions.Run`; Setup's TA submenu calls `Display.SetTransitionAltitude` |
+| Person and mode (FREE, SIM, TEST, else the callsign's role) and OEs (callsign, primary frequency) | `Fsd.GetConnection` | `Actions.Run("toggleConnectWindow")` |
+| Orange counter | coordination proposals received and still waiting (`Coordination.GetProposals`, each second) | nothing |
+| Envelope (blue while the chat is open) | `Actions.IsOn("toggleChat")` | `Actions.Run("toggleChat")` |
+| VFR and MIL buttons → VFR, GND, PRIM (NeoRadar has no military filter), icon blue when shown | `Display.GetSettings` | `Display.SetFilter` |
+| `225 / 655` level filter, orange while cleared | `Display.GetSettings` | left half lower, right half upper: list, or wheel by 1000 ft |
+| Default (greyed at the defaults) | the levels the profile had when first seen this session | `SetLowerLevel` and `SetUpperLevel` back to them |
+| See ALL (blue when on) | `Actions.IsOn("toggleQuickLook")` | `Actions.Run("toggleQuickLook")` |
+| Value field and drop-down → speed vector | `Display.GetSettings` | list of NM/MIN and 0 to 30, or wheel |
+
+It reads everything again on the display, profile, action-state, FSD and coordination events, and
+rebuilds its scene only then; each second it changes only the clock digits that changed, and a
+hover only changes one colour. With a menu open, hovering another title opens it. A press on the
+bar is taken from the radar beneath; a press elsewhere goes to the radar and closes an open popup.
+The menu entry **CoFrance Light top bar** shows or hides it (`topBar.shown`).
+
+It needs a client with plugin SDK 0.1.4 (the `Display` and `Actions` APIs); a client on an older
+SDK refuses it, and one on a newer minor refuses it until it is rebuilt. To build, test and pack it:
+
+```bash
+NEORADAR_PLUGINSDK_DIR=<plugin-sdk checkout at the client's SDK version> \
+NEORADAR_CLI="node <cli>/dist/index.js" scripts/build-plugins.sh
+```
+
+The script runs the plugin's tests, checks the SDK is not copied beside it (the client would refuse
+it), and writes the archive with one binary per platform; commit the archive with the source, as
+for the vIFF CDM plugin. CI does not build plugins.
+
 ### Patching upstream files
 
 To change a source file before conversion without waiting for upstream, add a patch under
@@ -352,7 +438,8 @@ upstream.
 
 ## Known limits
 
-- **One plugin.** The package ships `shared/package/plugins/vIFF-CDM-alpha.nrplugin`, the NeoRadar
+- **Two plugins.** The package ships `cofrance-light.nrplugin` (built here, see
+  [The CoFrance Light plugin](#the-cofrance-light-plugin)) and `shared/package/plugins/vIFF-CDM-alpha.nrplugin`, the NeoRadar
   port of the CDM plugin ([vaccfr/vIFF-neoradar](https://github.com/vaccfr/vIFF-neoradar)); the
   build lists every `.nrplugin` there in the manifest, and the controller approves it in Plugin
   Settings. To update it, run that repo's

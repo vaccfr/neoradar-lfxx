@@ -1,0 +1,21 @@
+<Project>
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+  </PropertyGroup>
+
+  <!-- The plugin SDK checkout: NEORADAR_PLUGINSDK_DIR, else a submodule at extern/plugin-sdk. scripts/build-plugins.sh sets it. -->
+  <PropertyGroup>
+    <PluginSdkDir Condition="'$(PluginSdkDir)' == '' and '$(NEORADAR_PLUGINSDK_DIR)' != ''">$(NEORADAR_PLUGINSDK_DIR)</PluginSdkDir>
+    <PluginSdkDir Condition="'$(PluginSdkDir)' == ''">$(MSBuildThisFileDirectory)extern/plugin-sdk</PluginSdkDir>
+    <PluginSdkProject>$([System.IO.Path]::Combine($(PluginSdkDir), 'src', 'NeoRadar.PluginSdk', 'NeoRadar.PluginSdk.csproj'))</PluginSdkProject>
+  </PropertyGroup>
+
+  <Target Name="RequirePluginSdk" BeforeTargets="Restore;CollectPackageReferences;ResolveProjectReferences" Condition="!Exists('$(PluginSdkProject)')">
+    <Error Text="The NeoRadar plugin SDK was not found at $(PluginSdkDir). Set NEORADAR_PLUGINSDK_DIR to a checkout of neoradar-project/plugin-sdk (0.1.4 or later)." />
+  </Target>
+</Project>
