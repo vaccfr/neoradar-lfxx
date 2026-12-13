@@ -354,8 +354,13 @@ def assemble(pkg: dict, config: dict, source: Path, build: Path) -> None:
 
     fonts = sorted(p.name for p in (package / "fonts").glob("*.ttf"))
     # Plugins ship as .nrplugin archives in shared/package/plugins; a bare .dll in a package is refused.
-    plugins = sorted(f"plugins/{p.name}" for p in (package / "plugins").glob("*.nrplugin"))
-    log(f"  plugins: {', '.join(plugins) or 'none'}")
+    # An unlisted one ships in the folder but is not offered: a controller adds it in Plugin Settings.
+    unlisted = set(pkg.get("unlistedPlugins", []))
+    shipped = sorted(p.name for p in (package / "plugins").glob("*.nrplugin"))
+    for name in sorted(unlisted - set(shipped)):
+        warn(f"{pid}: unlistedPlugins names {name}, which shared/package/plugins does not hold; fix packages.json")
+    plugins = [f"plugins/{name}" for name in shipped if name not in unlisted]
+    log(f"  plugins: {', '.join(plugins) or 'none'}; shipped unlisted: {', '.join(sorted(unlisted & set(shipped))) or 'none'}")
     manifest = {
         "$schema": SCHEMA_URL,
         "id": pid,

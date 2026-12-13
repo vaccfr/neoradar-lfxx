@@ -49,7 +49,8 @@ Setup, OPSUP, Flight data, Tools and Status menus, the CWP mode and OEs, pending
 chat, the VFR, GND and PRIM filter buttons, the level filter with Default, See ALL and the speed
 vector with its unit. A click on a field opens its list, the mouse wheel
 steps it, and the bar follows every change made elsewhere (a hotkey, another profile tab). It needs
-a NeoRadar with plugin SDK 0.1.4 or later, and the controller approves it in Plugin Settings.
+a NeoRadar with plugin SDK 0.1.4 or later. It is in the package's `plugins` folder but not in its
+manifest, so it does not load with the package: add it by hand in Plugin Settings.
 
 With the plugin, choose the **4-Flight CoFrance Light** theme in General Settings, Appearance: it is
 4-Flight with the client's own clock, tabs, filters, level, transition altitude and range hidden

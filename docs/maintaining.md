@@ -441,8 +441,9 @@ upstream.
 - **Two plugins.** The package ships `cofrance-light.nrplugin` (built here, see
   [The CoFrance Light plugin](#the-cofrance-light-plugin)) and `shared/package/plugins/vIFF-CDM-alpha.nrplugin`, the NeoRadar
   port of the CDM plugin ([vaccfr/vIFF-neoradar](https://github.com/vaccfr/vIFF-neoradar)); the
-  build lists every `.nrplugin` there in the manifest, and the controller approves it in Plugin
-  Settings. To update it, run that repo's
+  build lists every `.nrplugin` there in the manifest except the package's `unlistedPlugins` in
+  `packages.json` (`cofrance-light`: shipped, not offered, added by hand in Plugin Settings), and
+  the controller approves a listed one in Plugin Settings. To update it, run that repo's
   `scripts/pack-nrplugin.sh --with-key <this repo>/shared/package/plugins` with the vIFF API key in its
   `.env`: it builds for Windows, macOS and Linux with the key built in and checks it is there. The key
   can be read back out of the archive, as from the EuroScope CDM plugin's DLL; the `.env` is never

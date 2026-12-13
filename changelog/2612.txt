@@ -92,8 +92,8 @@ Radar systems (both cdg and neoirma)
   toasts and alerts.
 - The old themes/4-Flight.json to copy by hand is gone: delete your copy from your themes folder
   if you made one, or it is listed as a second "4-Flight".
-- New plugin, CoFrance Light (needs a NeoRadar with plugin SDK 0.1.4; approve it in Plugin
-  Settings): 4-Flight's Global Menu drawn over the top of the radar: the UTC clock; the
+- New plugin, CoFrance Light (needs a NeoRadar with plugin SDK 0.1.4), shipped in the package's
+  plugins folder but not loaded with it: add it by hand in Plugin Settings to try it: 4-Flight's Global Menu drawn over the top of the radar: the UTC clock; the
   Surveillance (profiles), Setup, OPSUP, Flight data, Tools and Status menus; the CWP mode, OEs,
   pending coordinations and messages; the VFR, GND and PRIM filter buttons; the level filter with
   Default; See ALL; and the speed vector. Click a field for its list, or turn the mouse wheel over it. Use
